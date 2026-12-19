@@ -1,0 +1,29 @@
+# Python и pytest
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Локальные настройки
+.env
+.env.*
+!.env.example
+.envrc
+.idea/
+.vscode/
+.DS_Store
+
+# Playwright
+playwright/.auth/
+storage_state*.json
+test-results/
+playwright-report/
+
+# Allure и логи
+allure-results/
+allure-report/
+reports/
+logs/
+*.log
