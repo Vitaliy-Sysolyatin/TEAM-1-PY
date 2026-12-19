@@ -1,0 +1,8 @@
+pytest>=8,<10
+pytest-playwright>=0.6,<1
+pytest-xdist>=3,<4
+pytest-rerunfailures>=15,<18
+requests>=2.32,<3
+psycopg[binary]>=3.2,<4
+python-dotenv>=1,<2
+allure-pytest>=2.13,<3
