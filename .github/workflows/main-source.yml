@@ -1,0 +1,24 @@
+name: Main branch policy
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+
+permissions: {}
+
+jobs:
+  source:
+    name: Only develop into main
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check source repository and branch
+        env:
+          HEAD_REPO_ID: ${{ github.event.pull_request.head.repo.id }}
+          BASE_REPO_ID: ${{ github.event.repository.id }}
+          HEAD_BRANCH: ${{ github.head_ref }}
+        run: |
+          if [ "$HEAD_REPO_ID" != "$BASE_REPO_ID" ] || [ "$HEAD_BRANCH" != "develop" ]; then
+            echo "::error::В main можно сливать только develop из этого репозитория. Измените base на develop."
+            exit 1
+          fi
